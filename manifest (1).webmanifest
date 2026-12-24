@@ -1,0 +1,29 @@
+{
+ "name": "৭ম শ্রেণীর বই",
+ "short_name": "৭ম শ্রেণীর বই",
+ "lang": "bn",
+ "id": "/Class-7-Books-2/",
+ "start_url": "/Class-7-Books-2/",
+ "scope": "/Class-7-Books-2/",
+ "display": "standalone",
+ "background_color": "#ffffff",
+ "theme_color": "#e53935",
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}

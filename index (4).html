@@ -1,0 +1,241 @@
+
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#e53935">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="description" content="Class 7 NCTB Books Bangladesh. Read and download all 7th class textbooks.">
+<meta name="keywords" content="Class 7 Books, Class 7 NCTB Books, ৭ম শ্রেণির বই">
+
+<title>৭ম শ্রেণীর বই</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600;700&family=Noto+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{box-sizing:border-box}
+body{
+margin:0;
+background:white;
+color:#17131d;
+font-family:"Noto Sans Bengali","Noto Sans",sans-serif
+}
+header{
+background:#e53935;
+color:white;
+padding:18px
+}
+.top{
+display:flex;
+align-items:center;
+gap:16px;
+height:48px
+}
+.top b{
+font-size:23px;
+font-weight:600;
+flex:1
+}
+.top button{
+font-size:28px;
+color:white;
+background:none;
+border:0;
+display:grid;
+place-items:center;
+padding:4px
+}
+.top button svg{
+width:28px;
+height:28px;
+fill:none;
+stroke:currentColor;
+stroke-width:3;
+stroke-linecap:round;
+stroke-linejoin:round
+}
+#s{
+display:none;
+width:100%;
+padding:12px;
+border:0;
+border-radius:10px;
+font:inherit;
+margin-top:12px
+}
+#s.show{display:block}
+main{
+max-width:760px;
+margin:auto;
+padding:8px 28px
+}
+.book{
+display:flex;
+align-items:center;
+gap:22px;
+min-height:79px;
+padding:8px 0
+}
+.num{
+width:46px;
+height:46px;
+flex:0 0 46px;
+border-radius:50%;
+background:#e53935;
+color:white;
+display:grid;
+place-items:center;
+font-size:22px;
+font-weight:600
+}
+.name{
+flex:1;
+min-width:0;
+font-size:19px;
+line-height:1.5;
+font-weight:500;
+overflow-wrap:anywhere
+}
+.dl{
+margin-left:28px;
+width:34px;
+height:42px;
+flex:0 0 34px;
+border:0;
+background:none;
+color:#e53935;
+padding:0
+}
+.dl svg{
+width:28px;
+height:28px;
+fill:none;
+stroke:currentColor;
+stroke-width:2.8;
+stroke-linecap:round;
+stroke-linejoin:round
+}
+@media(max-width:420px){
+main{
+padding-left:26px;
+padding-right:38px
+}
+.book{
+min-height:79px;
+gap:20px
+}
+.name{font-size:18px}
+.dl{
+margin-left:24px;
+width:30px;
+flex-basis:30px
+}
+.num{
+width:46px;
+height:46px;
+flex-basis:46px;
+font-size:22px
+}
+.dl svg{
+width:26px;
+height:26px
+}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="top">
+<button aria-label="Menu">☰</button>
+<b>৭ম শ্রেণীর বই</b>
+<button id="toggle" aria-label="Search">
+<svg viewBox="0 0 48 48">
+<circle cx="20" cy="20" r="13"></circle>
+<path d="M30 30L42 42"></path>
+</svg>
+</button>
+</div>
+<input id="s" placeholder="বই খুঁজুন...">
+</header>
+
+<main id="list"></main>
+
+<script type="module">
+import{firebaseConfig,V,defaultBooks}from"./config.js";
+let books=defaultBooks;
+
+const digits="০১২৩৪৫৬৭৮৯";
+
+const down='<svg viewBox="0 0 48 48"><path d="M24 5v25M14 20l10 10 10-10M7 34v7h34v-7"/></svg>';
+
+const tick='<svg viewBox="0 0 48 48"><path d="M7 25l11 11L41 11"/></svg>';
+
+const opened=new Set(
+JSON.parse(localStorage.getItem("opened-v3")||"[]")
+);
+
+function render(q=""){
+const root=document.getElementById("list");
+root.innerHTML="";
+
+books.forEach((b,i)=>{
+if(!b.name.toLowerCase().includes(q.toLowerCase()))return;
+
+const r=document.createElement("section");
+r.className="book";
+
+const n=document.createElement("div");
+n.className="num";
+n.textContent=String(i+1).replace(/[0-9]/g,d=>digits[+d]);
+
+const t=document.createElement("div");
+t.className="name";
+t.textContent=b.name;
+
+const a=document.createElement("button");
+a.className="dl";
+a.setAttribute("aria-label","Open "+b.name);
+a.innerHTML=opened.has(b.url)?tick:down;
+
+a.onclick=()=>{
+window.open(b.url,"_blank");
+opened.add(b.url);
+localStorage.setItem(
+"opened-v3",
+JSON.stringify([...opened])
+);
+a.innerHTML=tick;
+};
+
+r.append(n,t,a);
+root.append(r);
+});
+}
+
+document.getElementById("toggle").onclick=()=>{
+document.getElementById("s").classList.toggle("show");
+};
+
+document.getElementById("s").oninput=e=>{
+render(e.target.value);
+};
+
+render();
+
+if(firebaseConfig.apiKey)try{
+const{initializeApp}=await import(V+"firebase-app.js");
+const{getFirestore,doc,getDoc}=await import(V+"firebase-firestore.js");
+const d=await getDoc(doc(getFirestore(initializeApp(firebaseConfig)),"site","books"));
+if(d.exists()){books=d.data().list;render(document.getElementById("s").value);}
+}catch(e){console.error(e);}
+</script>
+
+<footer style="text-align:center; padding:20px; color:#777; font-size:14px;">
+  <p>ⓘ Class 7 Books by Niyamul Mahmud Alif</p>
+</footer></body>
+</html>
