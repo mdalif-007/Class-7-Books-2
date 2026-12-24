@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="bn">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>বই পড়ুন</title>
+<style>
+body{margin:0;background:#555;font-family:sans-serif}
+header{position:sticky;top:0;left:0;z-index:1;display:flex;gap:14px;align-items:center;padding:14px;background:#e53935;color:#fff}
+header a,header button{color:#fff;background:none;border:0;font-size:26px;text-decoration:none}
+b{flex:1}
+.p{background:#fff;margin-bottom:8px}
+canvas{display:block;width:100%}
+</style>
+<header><a href="./" aria-label="ফিরে যান">←</a><b id="t">অপেক্ষা করুন...</b><button id="z" aria-label="জুম">⊕</button></header>
+<main id="pages"></main>
+<script type="module">
+const P="https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/legacy/build/";
+const q=new URLSearchParams(location.search);
+try{
+const r=await(await caches.open("pdfs")).match("./pdf/"+q.get("id"));
+if(!r)throw Error("বইটি ডাউনলোড করা নেই");
+const lib=await import(P+"pdf.min.mjs");
+const w=await(await fetch(P+"pdf.worker.min.mjs")).blob();
+lib.GlobalWorkerOptions.workerSrc=URL.createObjectURL(new Blob([w],{type:"text/javascript"}));
+const pdf=await lib.getDocument({data:await r.arrayBuffer(),isEvalSupported:false}).promise;
+const v=(await pdf.getPage(1)).getViewport({scale:1});
+const io=new IntersectionObserver(es=>es.forEach(async e=>{
+const d=e.target;
+if(!e.isIntersecting){d.replaceChildren();d.dataset.on="";return;}
+if(d.dataset.on)return;
+d.dataset.on="1";
+const p=await pdf.getPage(+d.dataset.n);
+const vp=p.getViewport({scale:Math.min(d.clientWidth*devicePixelRatio,1600)/p.getViewport({scale:1}).width});
+const c=document.createElement("canvas");
+c.width=vp.width;c.height=vp.height;
+d.style.aspectRatio=vp.width+"/"+vp.height;
+await p.render({canvasContext:c.getContext("2d"),viewport:vp}).promise;
+if(d.dataset.on)d.replaceChildren(c);
+}),{rootMargin:"100% 0px"});
+for(let i=1;i<=pdf.numPages;i++){
+const d=document.createElement("div");
+d.className="p";d.dataset.n=i;d.style.aspectRatio=v.width+"/"+v.height;
+pages.append(d);io.observe(d);
+}
+t.textContent=q.get("name");
+let big=false;
+z.onclick=()=>{
+big=!big;pages.style.width=big?"200%":"100%";
+for(const d of pages.children){io.unobserve(d);d.replaceChildren();d.dataset.on="";io.observe(d);}
+};
+}catch(e){t.textContent="খোলা যায়নি: "+e.message;}
+</script>
+</html>

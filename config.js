@@ -55,3 +55,4 @@ export const defaultBooks=[
 "url":"https://drive.google.com/file/d/1V6qpPzg5el7NpjDtMyeC_CweCHy3_o8g/view"
 }
 ];
+export const driveKey="AIzaSyCs1cFfwA9hdC8ZLI98s2QTdYKAoVQ51as";
