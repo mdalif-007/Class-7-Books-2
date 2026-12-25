@@ -3,26 +3,46 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>বই পড়ুন</title>
-<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@500;600&display=swap" rel="stylesheet">
 <style>
-body{margin:0;background:#555;font-family:sans-serif}
-header{position:sticky;top:0;left:0;z-index:1;display:flex;gap:14px;align-items:center;padding:14px;background:#e53935;color:#fff}
-header a{flex:0 0 42px;height:42px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 2px 8px rgba(0,0,0,.22)}
-header a:active{transform:scale(.92)}
-header svg{width:24px;height:24px;fill:none;stroke:#e53935;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}
-b{flex:1}
-.p{background:#fff;margin-bottom:8px}
+body{margin:0;background:#555;font:500 17px/1.5 "Hind Siliguri",sans-serif}
+header{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:12px;padding:12px;background:#e53935;color:#fff}
+header a,header button{display:flex;border:0;background:none;color:#fff;padding:6px}
+svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round}
+b{flex:1;min-width:0;font-size:21px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#tm{font-size:21px;font-variant-numeric:tabular-nums}
+#menu{position:fixed;top:8px;right:8px;z-index:3;min-width:210px;padding:8px 0;background:#fff;border-radius:22px;box-shadow:0 8px 30px #0006;max-height:92vh;overflow:auto}
+#menu button{display:block;width:100%;padding:12px 24px;border:0;background:none;color:#1d1a1f;font:600 18px "Hind Siliguri",sans-serif;text-align:left}
+#pg{position:fixed;right:0;top:84px;z-index:1;min-width:34px;padding:10px 14px;text-align:center;background:#dde1e4;border:1.5px solid #6b7785;border-right:0;border-radius:18px 0 0 18px}
+[hidden]{display:none!important}
+.p{background:#fff;margin-bottom:8px;scroll-margin-top:62px}
 canvas{display:block;width:100%}
-header b{font:600 22px/1.5 "Hind Siliguri","Noto Sans Bengali",sans-serif;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 </style>
-<header><a id="bk" href="./" aria-label="ফিরে যান"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></a><b id="t">অপেক্ষা করুন...</b></header>
+<header><a id="bk" href="./" aria-label="ফিরে যান"><svg viewBox="0 0 24 24"><path d="M20 12H4M11 5l-7 7 7 7"/></svg></a><b id="t">অপেক্ষা করুন...</b><span id="tm"></span><button id="dots" aria-label="আরও"><svg viewBox="0 0 24 24"><path d="M12 5h.01M12 12h.01M12 19h.01"/></svg></button></header>
+<div id="menu" hidden></div>
+<div id="pg">1</div>
 <main id="pages"></main>
 <script type="module">
+import*as C from"./clock.js";
+const $=id=>document.getElementById(id),pages=$("pages");
 const P="https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/legacy/build/";
-const q=new URLSearchParams(location.search);
-bk.onclick=e=>{if(history.length>1){e.preventDefault();history.back();}};
+const q=new URLSearchParams(location.search),id=q.get("id");
+$("bk").onclick=e=>{if(history.length>1){e.preventDefault();history.back();}};
+setInterval(()=>$("tm").textContent=C.tick(),500);
+async function rotate(){
 try{
-const r=await(await caches.open("pdfs")).match("./pdf/"+q.get("id"));
+if(document.fullscreenElement){screen.orientation.unlock();await document.exitFullscreen();}
+else{await document.documentElement.requestFullscreen();await screen.orientation.lock("landscape");}
+}catch{alert("ফোনের Auto rotate চালু করে ফোন ঘোরান।");}
+}
+const go=h=>()=>location.href="tools.html#"+h;
+for(const[n,f]of[["স্ক্রিন ঘোরান",rotate],["পড়ার লিস্ট",go("list")],["ক্যালকুলেটর",go("calc")],["স্টপওয়াচ",go("watch")],["স্টাডি টাইমার",go("timer")]]){
+$("menu").append(Object.assign(document.createElement("button"),{textContent:n,onclick:f}));
+}
+$("dots").onclick=e=>{e.stopPropagation();$("menu").hidden=!$("menu").hidden;};
+addEventListener("click",()=>$("menu").hidden=true);
+try{
+const r=await(await caches.open("pdfs")).match("./pdf/"+id);
 if(!r)throw Error("বইটি ডাউনলোড করা নেই");
 const lib=await import(P+"pdf.min.mjs");
 const w=await(await fetch(P+"pdf.worker.min.mjs")).blob();
@@ -35,7 +55,7 @@ if(!e.isIntersecting){d.replaceChildren();d.dataset.on="";return;}
 if(d.dataset.on)return;
 d.dataset.on="1";
 const p=await pdf.getPage(+d.dataset.n);
-const vp=p.getViewport({scale:Math.min(d.clientWidth*devicePixelRatio*1.5,1800)/p.getViewport({scale:1}).width});
+const vp=p.getViewport({scale:Math.min(d.clientWidth*devicePixelRatio*1.5,2000)/p.getViewport({scale:1}).width});
 const c=document.createElement("canvas");
 c.width=vp.width;c.height=vp.height;
 d.style.aspectRatio=vp.width+"/"+vp.height;
@@ -47,7 +67,26 @@ const d=document.createElement("div");
 d.className="p";d.dataset.n=i;d.style.aspectRatio=v.width+"/"+v.height;
 pages.append(d);io.observe(d);
 }
-t.textContent=q.get("name");
-}catch(e){t.textContent="খোলা যায়নি: "+e.message;}
+const key="pg_"+id;
+let cur=+localStorage[key]||1,W=innerWidth,keep,timer;
+const to=n=>pages.children[n-1]?.scrollIntoView();
+if(cur>1)to(cur);
+$("pg").textContent=cur;
+onscroll=()=>{
+if(keep)return;
+const c=pages.children;let k=0;
+while(k<c.length-1&&c[k+1].getBoundingClientRect().top<innerHeight/2)k++;
+cur=k+1;$("pg").textContent=cur;localStorage[key]=cur;
+};
+onresize=()=>{
+if(innerWidth==W)return;
+W=innerWidth;keep??=cur;clearTimeout(timer);
+timer=setTimeout(()=>{
+for(const d of pages.children){io.unobserve(d);d.replaceChildren();d.dataset.on="";io.observe(d);}
+to(keep);keep=undefined;
+},250);
+};
+$("t").textContent=q.get("name");
+}catch(e){$("t").textContent="খোলা যায়নি: "+e.message;}
 </script>
 </html>
