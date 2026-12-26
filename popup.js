@@ -1,8 +1,10 @@
 // ওয়েবসাইটে অ্যাপ ডাউনলোডের পপ-আপ। অ্যাপের ভেতরে দেখায় না।
 (()=>{
 if(window.App||!/Android/i.test(navigator.userAgent))return;
-const today=new Date().toDateString();
-try{if(localStorage.popupDay==today)return;}catch(e){}
+// শুধু বাইরে থেকে ওয়েবসাইটে ঢুকলে দেখাবে; রিফ্রেশ, ব্যাক বা সাইটের ভেতরের পেজ থেকে ফিরলে নয়
+const nav=performance.getEntriesByType("navigation")[0];
+if(nav&&nav.type!="navigate")return;
+if(document.referrer.startsWith(new URL("./",location.href).href))return;
 let theme;
 try{theme=localStorage.theme;}catch(e){}
 const dark=theme?theme=="dark":matchMedia("(prefers-color-scheme: dark)").matches;
@@ -17,7 +19,7 @@ o.innerHTML=`<div role="dialog" aria-modal="true" aria-label="অ্যাপ �
 <button style="display:block;width:100%;margin-top:10px;padding:12px;border:0;border-radius:30px;font:600 17px 'Hind Siliguri',sans-serif;background:${c.soft};color:${c.ink}">পরে</button>
 </div>`;
 const [get,later]=o.querySelectorAll("button");
-const close=()=>{try{localStorage.popupDay=today;}catch(e){}o.remove();};
+const close=()=>o.remove();
 get.onclick=()=>{close();location.href="class7-books.apk";};
 later.onclick=close;
 document.body.append(o);
