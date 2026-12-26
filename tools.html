@@ -40,6 +40,20 @@ button{border:0;background:none}
 .pill.off{background:var(--card);color:var(--ink)}
 .stars{display:flex;justify-content:center;gap:6px;margin:24px 0}.stars button{font-size:52px;color:#c9c3c6}.stars button.on{color:#f5b301}
 textarea{width:100%;margin-bottom:16px;padding:14px;border-radius:18px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit}
+.tm header{background:#D32F2F}
+html:not(.dark) body.tm{background:#fff}
+.tc{background:#F3F2F5;border-radius:24px;padding:16px}
+.tr{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.tr>button{flex:none;width:56px;height:56px;border-radius:50%;background:#E3E1E8;font-size:30px}
+.tr label{display:flex;align-items:center;justify-content:center;gap:6px;min-width:0}
+.tr input{width:74px;padding:0;text-align:center;font-size:30px;font-weight:700;background:none;border:0;border-bottom:3px solid #E53935;border-radius:0;-moz-appearance:textfield}
+.tr input::-webkit-inner-spin-button{-webkit-appearance:none}
+.tq{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:14px}
+.tq button{height:44px;border:2px solid #E53935;border-radius:24px;font-weight:700}
+.tq button.on{background:#D32F2F;color:#fff}
+html.dark .tc{background:#221F25}html.dark .tr>button{background:#39353F}
+.tm .big{font-size:clamp(68px,26vw,120px);margin:44px 0}
+.tm .pill{flex:1;background:#D32F2F;color:#fff;padding:14px 8px}
 </style>
 <header><a href="./" aria-label="ফিরে যান"><svg viewBox="0 0 24 24"><path d="M20 12H4M11 5l-7 7 7 7"/></svg></a><span id="h"></span></header>
 <main id="m"></main>
@@ -134,7 +148,7 @@ $("m").innerHTML='<div class="big">🎉</div><p class="mid">ধন্যবা�
 function clock(title,key,down){
 $("h").textContent=title;
 const s=C.read(key);s.min=s.min||25;
-$("m").innerHTML=(down?'<div class="mid"><input type="number" id="min" min="1"> মিনিট</div>':'')+'<div class="big" id="o"></div><div class="mid"><button class="pill" id="go"></button><button class="pill" id="re">রিসেট</button></div>';
+$("m").innerHTML=(down?'<div class="tc"><div class="tr"><button id="dec" aria-label="১ মিনিট কমান">−</button><label><input type="number" inputmode="numeric" id="min" min="1" max="999" placeholder="লিখুন"> মিনিট</label><button id="inc" aria-label="১ মিনিট বাড়ান">+</button></div><div class="tq"><button>15</button><button>25</button><button>45</button><button>60</button></div></div>':'')+'<div class="big" id="o"></div><div class="mid"><button class="pill" id="go"></button><button class="pill" id="re">রিসেট</button></div>';
 const keep=()=>{C.save(key,s);draw();};
 const draw=()=>{
 if(down&&s.from&&C.elapsed(s)>=s.min*60000){s.from=s.used=0;C.save(key,s);navigator.vibrate?.([500,200,500]);alert("সময় শেষ!");}
@@ -143,10 +157,22 @@ $("go").textContent=s.from?"থামান":"শুরু";
 };
 $("go").onclick=()=>{if(s.from){s.used=C.elapsed(s);s.from=0;}else s.from=Date.now();keep();};
 $("re").onclick=()=>{s.from=s.used=0;keep();};
-if(down){$("min").value=s.min;$("min").onchange=()=>{s.min=+$("min").value||25;s.from=s.used=0;keep();};}
+if(down){
+document.body.className="tm";
+const q=[...document.querySelectorAll(".tq button")];
+const mark=()=>q.forEach(b=>b.className=+b.textContent==s.min?"on":"");
+const set=(v,typing)=>{s.min=Math.min(999,Math.max(1,Math.floor(v)||1));s.from=s.used=0;if(!typing)$("min").value=s.min;mark();keep();};
+$("min").value=s.min;mark();
+$("min").oninput=()=>{if($("min").value)set(+$("min").value,true);};
+$("min").onblur=()=>$("min").value=s.min;
+$("dec").onclick=()=>set(s.min-1);
+$("inc").onclick=()=>set(s.min+1);
+q.forEach(b=>b.onclick=()=>set(+b.textContent));
+}
 setInterval(draw,200);draw();
 }
 (views[location.hash.slice(1)]||views.list)();
 onhashchange=()=>location.reload();
 </script>
+<script src="web.js"></script>
 </html>
