@@ -1,6 +1,6 @@
 (()=>{
 const FORM="",RATE=""; // মতামতের Google Form ও Play Store লিংক
-if(localStorage.theme=="dark")document.documentElement.classList.add("dark");
+if(localStorage.theme=="dark")idocument.documentElement.classList.add("dark");
 const css=document.createElement("style");
 css.textContent=`#ov{position:fixed;inset:0;background:#0007;z-index:9;opacity:0;pointer-events:none;transition:.25s}
 #dr{position:fixed;top:0;bottom:0;left:0;width:80%;max-width:320px;background:#fff;color:#2b262d;z-index:10;transform:translateX(-105%);transition:.25s;overflow:auto;border-radius:0 24px 24px 0}
