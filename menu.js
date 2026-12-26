@@ -9,7 +9,7 @@ css.textContent=`#ov{position:fixed;inset:0;background:#0007;z-index:9;opacity:0
 #dr svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .open #ov{opacity:1;pointer-events:auto}.open #dr{transform:none}
 html.dark body{background:#141216;color:#f3eff1}html.dark #dr{background:#1f1c22;color:#f3eff1}
-html.dark .ring b{color:#fff}html.dark .dl .ring svg{stroke:#3a3640}html.dark .dl .ring .v{stroke:#ff5a52}html.dark #s{background:#1f1c22;color:#f3eff1}`;
+html.dark .ring b{background:#141216;color:#fff}`;html.dark .dl .ring svg{stroke:#3a3640}html.dark .dl .ring .v{stroke:#ff5a52}html.dark #s{background:#1f1c22;color:#f3eff1}`;
 css.textContent+=`#dr,#sh{font-family:"Hind Siliguri",sans-serif}#dr button{font-size:18px;font-weight:600}#dr svg{stroke:#e53935}
 #sh{position:fixed;inset:0;z-index:11;background:#0008;display:flex;align-items:flex-end}
 #sh div{width:100%;background:#fff;color:#1d1a1f;border-radius:24px 24px 0 0;padding:8px 20px 24px;text-align:center}
