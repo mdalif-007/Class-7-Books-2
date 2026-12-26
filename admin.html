@@ -9,63 +9,72 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#f3f6f4;--card:#fff;--ink:#13251f;--muted:#5d6f68;--line:#dde6e1;--board:#14483b;--mark:#f5b301;color-scheme:light}
-@media (prefers-color-scheme:dark){:root{--bg:#0f1714;--card:#17221e;--ink:#eaf2ee;--muted:#9db0a8;--line:#2a3a34;color-scheme:dark}}
+:root{--navy:#322E81;--deep:#1F1B4B;--yellow:#FBBF24;--bg:#F2F3F9;--ink:#1c193b;--line:#d9d7ec;--soft:#EEF0FF;color-scheme:light}
 *{box-sizing:border-box}
 html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font:17px/1.6 "Hind Siliguri",sans-serif;padding-bottom:110px;min-height:100vh}
+body{background:var(--bg);color:var(--ink);font:500 17px/1.5 "Hind Siliguri",sans-serif;padding-bottom:calc(100px + env(safe-area-inset-bottom));min-height:100vh}
 [hidden]{display:none!important}
 button,input{font:inherit;color:inherit}
-button{cursor:pointer}
-:focus-visible{outline:3px solid var(--mark);outline-offset:2px}
-.bar{background:var(--board);color:#fff;border-bottom:5px solid var(--mark);padding:22px 20px;padding-top:max(22px,env(safe-area-inset-top));display:flex;align-items:center;gap:12px}
-.bar h1{margin:0;flex:1;font-size:24px}
-.ghost{background:none;color:#fff;border:1.5px solid #ffffff66;border-radius:10px;padding:6px 14px}
+button{cursor:pointer;border:0;background:none}
+:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
+.bar,.fbbar{background:var(--navy);color:#fff;border-radius:0 0 28px 28px;padding:max(24px,env(safe-area-inset-top)) 20px 24px}
+.top{display:flex;align-items:center;gap:10px;max-width:640px;margin:auto}
+.top h1{margin:0;flex:1;min-width:0;font-size:clamp(20px,6.5vw,26px)}
+.icon{flex:none;width:48px;height:48px;border:1.5px solid #A5B4FC;border-radius:14px;color:#fff;display:grid;place-items:center;font-size:22px}
+.icon svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.seg{display:flex;background:var(--deep);border-radius:18px;padding:4px;max-width:640px;margin:18px auto 0}
+.seg button{flex:1;min-width:0;padding:11px 6px;border-radius:14px;color:#fff;font-weight:700}
+.seg button.on{background:var(--yellow);color:var(--deep)}
 main{max-width:680px;margin:auto;padding:20px 16px}
-.login{max-width:380px;margin:36px auto;background:var(--card);border-radius:24px;padding:28px;border:1px solid var(--line)}
-.login h2{margin:0;font-size:26px}
-.login p{margin:0 0 20px;color:var(--muted)}
-label{display:flex;flex-direction:column;gap:4px;margin-bottom:14px;font-weight:500;font-size:15px}
-input{width:100%;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);font-size:16px}
-input:focus{border-color:var(--board);outline:3px solid #f5b30155}
-.btn{border:0;border-radius:14px;padding:13px 18px;font-weight:700;background:var(--mark);color:#1d1600}
+.login{max-width:380px;margin:24px auto;background:#fff;border-radius:22px;padding:26px}
+.login h2{margin:0}
+label{display:block;margin-bottom:10px;font-weight:700}
+input{display:block;width:100%;margin-top:4px;padding:12px 14px;border:1.5px solid var(--line);border-radius:14px;background:#fff;font-size:16px}
+.btn{border:2px solid var(--navy);border-radius:16px;padding:11px 14px;font-weight:700;background:var(--navy);color:#fff}
 .btn.block{width:100%}
-.btn.soft{background:var(--card);color:var(--ink);border:1.5px solid var(--line)}
+.btn.soft{background:#fff;color:var(--navy)}
 .btn:disabled{opacity:.6}
-.head{display:flex;justify-content:space-between;align-items:center;margin:0 4px 12px}
-.head h2{margin:0;font-size:20px}
-.head span{background:var(--board);color:#fff;border-radius:99px;padding:2px 14px;font-size:14px}
-.book{background:var(--card);border:1px solid var(--line);border-left:8px solid var(--spine);border-radius:12px;margin-bottom:10px}
-summary{display:flex;align-items:center;gap:12px;padding:14px;list-style:none;cursor:pointer}
+.head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0 0 14px}
+.head h2{margin:0;font-size:21px}
+.head span{background:#E0E7FF;color:var(--navy);border-radius:99px;padding:2px 13px;font-weight:700;white-space:nowrap}
+.book{background:#fff;border-radius:20px;margin-bottom:12px}
+summary{display:flex;align-items:center;gap:14px;padding:12px;list-style:none;cursor:pointer}
 summary::-webkit-details-marker{display:none}
-summary i{font-style:normal;font-weight:700;color:var(--muted);min-width:24px}
-summary b{flex:1;min-width:0;font-weight:600;overflow-wrap:anywhere}
-summary em{font-style:normal;font-size:14px;color:var(--muted)}
-details[open] summary{border-bottom:1px solid var(--line)}
-details[open] em{visibility:hidden}
-.body{padding:14px}
-.acts{display:flex;gap:8px}
-.acts button{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px 14px}
-.acts [data-a=del]{margin-left:auto;color:#d93025}
-.empty{text-align:center;color:var(--muted);padding:40px}
-.dock{position:fixed;inset:auto 0 0;background:var(--card);border-top:1px solid var(--line);padding:12px 16px calc(12px + env(safe-area-inset-bottom))}
-.dock-in{display:flex;gap:10px;max-width:680px;margin:auto}
+summary i{flex:none;width:48px;height:48px;border-radius:50%;border:3px solid var(--c);background:var(--f);color:var(--t);display:grid;place-items:center;font-style:normal;font-weight:700;font-size:19px}
+summary b{flex:1;min-width:0;font-size:18px;overflow-wrap:anywhere}
+summary em{flex:none;font-style:normal;font-weight:700;color:var(--navy);background:var(--soft);border-radius:14px;padding:11px 14px}
+details[open] em{display:none}
+.body{padding:0 12px 12px}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.acts button{background:var(--soft);color:var(--navy);border-radius:14px;padding:11px 15px;font-weight:700}
+.acts [data-a=del]{margin-left:auto;background:#FDE8EF;color:#BE185D}
+.empty{text-align:center;padding:40px}
+.dock{position:fixed;inset:auto 0 0;background:#fff;padding:14px 16px calc(14px + env(safe-area-inset-bottom))}
+.dock-in{display:flex;gap:12px;max-width:640px;margin:auto}
 .dock-in .btn{flex:1}
-#toast{position:fixed;left:16px;right:16px;bottom:100px;max-width:420px;margin:auto;background:var(--board);color:#fff;border-radius:12px;padding:12px;text-align:center;opacity:0;pointer-events:none;transition:opacity .2s}
+#toast{position:fixed;left:16px;right:16px;bottom:100px;max-width:420px;margin:auto;background:var(--deep);color:#fff;border-radius:12px;padding:12px;text-align:center;opacity:0;pointer-events:none;transition:opacity .2s;z-index:9}
 #toast.show{opacity:1}
-.tabs{display:flex;gap:10px;margin-bottom:18px}.tabs .btn{flex:1}
-#fb{position:fixed;inset:0;z-index:8;overflow:auto;padding:16px;background:var(--bg)}
-.fbi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin:0 0 10px}
+#fb{position:fixed;inset:0;z-index:8;overflow:auto;background:var(--bg)}
+.fbbar .seg{flex:1;margin:0}
+#fl{max-width:680px;margin:auto;padding:20px 16px}
+.fbi{background:#fff;border-radius:18px;padding:16px;margin:0 0 12px;overflow-wrap:anywhere}
+.fbi.avg{background:#E0E7FF;color:var(--navy);font-size:22px;font-weight:700}
+.fbi.row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px}
+.fbi small{display:block;font-size:15px;color:#55527a}
+.stars{color:#B45309;font-size:22px;letter-spacing:2px}
 </style>
 </head>
 <body>
 
 <header class="bar">
-  <h1>অ্যাডমিন প্যানেল</h1>
-  <button id="star" class="ghost" aria-label="রেটিং ও মতামত" hidden>★</button>
-  <button id="out" class="ghost" hidden>লগ আউট</button>
+  <div class="top">
+    <h1>অ্যাডমিন প্যানেল</h1>
+    <button id="star" class="icon" aria-label="রেটিং ও মতামত" hidden><svg viewBox="0 0 24 24"><path d="M6 9a6 6 0 0112 0c0 7 3 8 3 8H3s3-1 3-8M10 21h4"/></svg></button>
+    <button id="out" class="icon" aria-label="লগ আউট" hidden><svg viewBox="0 0 24 24"><path d="M9 21H5V3h4M16 17l5-5-5-5M21 12H9"/></svg></button>
+  </div>
+  <div class="seg" id="langs" hidden><button data-l="list" class="on">বাংলা ভার্শন</button><button data-l="en">English Version</button></div>
 </header>
-<section id="fb" hidden><div class="tabs"><button data-f="s">রেটিং</button><button data-f="c">মতামত</button><button data-f="x" class="btn soft">✕</button></div><div id="fl"></div></section>
+<section id="fb" hidden><div class="fbbar"><div class="top"><div class="seg"><button data-f="s">রেটিং</button><button data-f="c">মতামত</button></div><button data-f="x" class="icon" aria-label="বন্ধ করুন">×</button></div></div><div id="fl"></div></section>
 
 <main>
   <form id="login" class="login" hidden>
@@ -81,7 +90,6 @@ details[open] em{visibility:hidden}
   </form>
 
   <section id="panel" hidden>
-<div class="tabs"><button data-l="list" class="btn">বাংলা ভার্শন</button><button data-l="en" class="btn soft">English Version</button></div>
     <div class="head">
       <h2>বইয়ের তালিকা</h2>
       <span id="count"></span>
@@ -124,10 +132,10 @@ if(!firebaseConfig.apiKey){
   const app=initializeApp(firebaseConfig),auth=getAuth(app);
   const ref=doc(getFirestore(app),"site","books");
   let list=[],lang="list",data={list:[],en:[]};
-  const pick=k=>{lang=k;list=data[k];cur=null;document.querySelectorAll("[data-l]").forEach(b=>b.className=b.dataset.l==k?"btn":"btn soft");};
+  const pick=k=>{lang=k;list=data[k];cur=null;document.querySelectorAll("[data-l]").forEach(b=>b.className=b.dataset.l==k?"on":"");};
   document.querySelectorAll("[data-l]").forEach(b=>b.onclick=()=>{pick(b.dataset.l);draw();});
   let cur=null;
-  const spines=["#e53935","#1e88e5","#43a047","#fb8c00","#8e24aa","#00897b"];
+  const colors=[["#F59E0B","#FEF3C7","#92400E"],["#0D9488","#CCFBF1","#134E4A"],["#DB2777","#FCE7F3","#831843"],["#4F46E5","#E0E7FF","#312E81"]];
   function draw(){
     $("count").textContent=bn(list.length)+"টি বই";
     if(!list.length){
@@ -137,8 +145,8 @@ if(!firebaseConfig.apiKey){
     $("rows").replaceChildren(...list.map((b,i)=>{
       const card=document.createElement("details");
       card.className="book";card.open=b===cur;
-      card.style.setProperty("--spine",spines[i%spines.length]);
-      card.innerHTML='<summary><i></i><b></b><em>বদলান ▾</em></summary><div class="body"><label>বইয়ের নাম<input type="text"></label><label>Google Drive লিংক<input type="url" placeholder="https://"></label><div class="acts"><button data-a="up">↑ উপরে</button><button data-a="down">↓ নিচে</button><button data-a="del">মুছুন</button></div></div>';
+      ["--c","--f","--t"].forEach((v,j)=>card.style.setProperty(v,colors[i%colors.length][j]));
+      card.innerHTML='<summary><i></i><b></b><em>বদলান</em></summary><div class="body"><label>বইয়ের নাম<input type="text"></label><label>Google Drive লিংক<input type="url" placeholder="https://"></label><div class="acts"><button data-a="up">↑ উপরে</button><button data-a="down">↓ নিচে</button><button data-a="del">মুছুন</button></div></div>';
       card.querySelector("i").textContent=bn(i+1);
       const title=card.querySelector("b"),[n,u]=card.querySelectorAll("input");
       title.textContent=b.name||"নতুন বই";
@@ -171,6 +179,7 @@ if(!firebaseConfig.apiKey){
   onAuthStateChanged(auth,async user=>{
     $("login").hidden=!!user;
     $("panel").hidden=!user;
+    $("langs").hidden=!user;
     $("dock").hidden=!user;
     $("out").hidden=!user;
     $("star").hidden=!user;
@@ -209,12 +218,17 @@ if(!firebaseConfig.apiKey){
 
   const F=await import(V+"firebase-firestore.js");
   let rows=[],mode="s";
-  const line=(t,tag)=>Object.assign(document.createElement(tag),{textContent:t,className:"fbi"});
+  const el=(tag,cls,text)=>Object.assign(document.createElement(tag),{className:cls,textContent:text});
   const show=()=>{
-    document.querySelectorAll("[data-f]").forEach(b=>b.className=b.dataset.f==mode?"btn":"btn soft");
+    document.querySelectorAll("[data-f]:not([data-f=x])").forEach(b=>b.className=b.dataset.f==mode?"on":"");
     const a=rows.filter(r=>mode=="s"?r.stars:r.text);
     const avg=a.reduce((s,r)=>s+r.stars,0)/a.length;
-    $("fl").replaceChildren(...(mode=="s"&&a.length?[line("গড় "+avg.toFixed(1)+" ★ · মোট "+bn(a.length)+"টি","h3")]:[]),...a.map(r=>line((mode=="s"?"★".repeat(r.stars)+"☆".repeat(5-r.stars):r.text)+"  ·  "+new Date(r.at).toLocaleDateString("bn-BD"),"p")));
+    const cards=a.map(r=>{
+      const c=el("div",mode=="s"?"fbi row":"fbi",""),d=el("small","",new Date(r.at).toLocaleDateString("bn-BD"));
+      c.append(mode=="s"?el("span","stars","★".repeat(r.stars)+"☆".repeat(5-r.stars)):el("div","",r.text),d);
+      return c;
+    });
+    $("fl").replaceChildren(...(mode=="s"&&a.length?[el("div","fbi avg","গড় "+avg.toFixed(1)+" ★ · মোট "+bn(a.length)+"টি")]:[]),...cards);
     if(!a.length)$("fl").textContent="এখনো কিছু আসেনি।";
   };
   $("star").onclick=async()=>{
